@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Highway Rush</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game">
+  <canvas id="canvas" width="400" height="700"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="stat"><span>Score</span><b id="score">0</b></div>
+    <div class="stat"><span>Distance</span><b id="dist">0 m</b></div>
+    <div class="stat"><span>Coins</span><b id="coins">0</b></div>
+    <div class="stat"><span>Speed</span><b id="speed">0</b></div>
+    <button id="pauseBtn" aria-label="Pause">II</button>
+  </div>
+  <button id="muteBtn" aria-label="Toggle sound">Sound on</button>
+  <div id="toast"></div>
+
+  <div id="touch" class="hidden">
+    <button id="leftBtn" aria-label="Steer left">&#9664;</button>
+    <button id="rightBtn" aria-label="Steer right">&#9654;</button>
+  </div>
+
+  <section id="menu" class="screen">
+    <h1 class="title">Highway<br>Rush</h1>
+    <p class="meta">Best score <b id="menuBest">0</b> &nbsp; Total coins <b id="totalCoins">0</b></p>
+    <div class="cars" id="carList"></div>
+    <p class="info" id="carInfo"></p>
+    <button id="playBtn" class="btn">Start driving</button>
+    <p class="hint">Arrow keys or A / D to steer, W / S to boost or brake, P to pause.<br>On touch: drag on the road or hold the arrows.</p>
+  </section>
+
+  <section id="pauseScreen" class="screen hidden">
+    <h2>Paused</h2>
+    <button id="resumeBtn" class="btn">Resume</button>
+    <button id="quitBtn" class="btn alt">Quit to menu</button>
+  </section>
+
+  <section id="overScreen" class="screen hidden">
+    <h2 class="crash">Crashed</h2>
+    <div id="newBest" class="badge hidden">New best score</div>
+    <div class="results">
+      <div><span>Score</span><b id="finalScore">0</b></div>
+      <div><span>Distance</span><b id="finalDist">0 m</b></div>
+      <div><span>Coins</span><b id="finalCoins">0</b></div>
+      <div><span>Best</span><b id="finalBest">0</b></div>
+    </div>
+    <button id="retryBtn" class="btn">Drive again</button>
+    <button id="menuBtn" class="btn alt">Change car</button>
+  </section>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
